@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pour toi, Ebenezer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f6f3;--ink:#15342c;--muted:#456a5e;--title:#a3202f;--door:#a3202f;--door2:#7d1522;--gold:#b98a1f;--glow:#ffe9a8;--flake:#8fb0a5;--paper:#fbf4e4;--pink:#2b211d;--red:#a3202f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1f1b;--ink:#f3efe4;--muted:#a9c0b6;--title:#f0c96a;--door:#b3263a;--gold:#e6bd5c;--flake:#ffffff}}
+:root[data-theme="dark"]{--bg:#0c1f1b;--ink:#f3efe4;--muted:#a9c0b6;--title:#f0c96a;--door:#b3263a;--gold:#e6bd5c;--flake:#ffffff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.25rem/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:58rem;margin:0 auto;padding:0 1.25rem 3.5rem;text-align:center}
+.garland{height:20px;margin:0 -1.25rem;border-top:2px solid var(--gold);background:radial-gradient(circle at 12px 10px,#d6303f 0 5px,transparent 6px) 0 0/48px 20px,radial-gradient(circle at 36px 10px,var(--gold) 0 5px,transparent 6px) 0 0/48px 20px}
+h1{font:400 clamp(3.4rem,13vw,6rem)/1 "Pinyon Script",cursive;color:var(--title);margin:1.6rem 0 .8rem}
+.sub{margin:0 0 1.5rem;color:var(--muted);font-style:italic}
+blockquote{margin:0 auto;max-width:34rem;font-size:1.45rem;font-style:italic;line-height:1.5}
+.hint{margin:2.2rem 0 0;color:var(--muted)}
+.doors{display:flex;flex-wrap:wrap;justify-content:center;gap:1.9rem 1.4rem;margin:2rem 0 0;padding:0;list-style:none}
+.door{width:8.6rem;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:.5rem}
+.frame{position:relative;display:block;aspect-ratio:3/4;border:3px solid var(--gold);border-radius:.7rem .7rem .2rem .2rem;background:radial-gradient(circle at 50% 55%,var(--glow),#e8a93a 75%);perspective:700px;overflow:hidden}
+.inside{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;color:#a8741a}
+.leaf{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,var(--door),var(--door2));color:#f6e3a6;font:400 3.6rem/1 "Pinyon Script",cursive;transform-origin:left center;transition:transform .8s cubic-bezier(.3,.7,.2,1);box-shadow:inset 0 0 0 6px rgba(246,227,166,.25)}
+.door:hover .leaf{transform:rotateY(-14deg)}
+.door.opened .leaf{transform:rotateY(-105deg)}
+.t{display:block;margin-top:.55rem;font-size:1.1rem;line-height:1.25}
+.end{margin:3rem 0 0;font:400 2.2rem/1 "Pinyon Script",cursive;color:var(--title)}
+dialog{border:0;padding:0;background:transparent;width:min(38rem,calc(100vw - 1.5rem));max-width:none;color:var(--pink)}
+dialog::backdrop{background:rgba(5,20,16,.75)}
+.letter{background:var(--paper);border-top:6px solid var(--red);border-radius:.3rem;padding:clamp(1.4rem,5vw,2.6rem);max-height:calc(100dvh - 3rem);overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.n{margin:0;color:#6b5a52;font-size:1rem}
+.letter h2{font:400 clamp(2.2rem,7vw,3rem)/1.1 "Pinyon Script",cursive;margin:.2rem 0 1.1rem;color:var(--red)}
+.letter p.b{margin:0 0 1em;font-size:1.3rem;line-height:1.65}
+.letter p.sig{font:400 2rem/1.2 "Pinyon Script",cursive;color:var(--red);margin-top:1.4rem}
+.bar{display:flex;justify-content:space-between;gap:.5rem;margin-top:1.5rem}
+.btn{font:inherit;font-size:1.05rem;padding:.5rem 1.1rem;border:1.5px solid var(--red);background:none;color:var(--red);border-radius:2rem;cursor:pointer}
+.btn:hover{background:var(--red);color:#fff}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn[hidden]{visibility:hidden;display:inline-block}
+@media (prefers-reduced-motion:reduce){.leaf{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+<div class="garland" aria-hidden="true"></div>
+<h1>Pour toi, Ebenezer</h1>
+<p class="sub">Une histoire, des souvenirs et des mots que je voulais te dire.</p>
+<blockquote>« Il y a des rencontres qu'on n'oublie pas, parce qu'elles finissent par prendre une place particulière dans notre cœur. »</blockquote>
+<p class="hint">Prends ton temps : ouvre une fenêtre à la fois.</p>
+<ul class="doors" id="doors"></ul>
+<p class="end">Notre histoire, 2023 et après</p>
+</main>
+<dialog id="dlg" aria-labelledby="ht">
+<article class="letter">
+<p class="n" id="n"></p>
+<h2 id="ht"></h2>
+<div id="body"></div>
+<div class="bar">
+<button class="btn" id="prev">Précédent</button>
+<button class="btn" id="close">Fermer</button>
+<button class="btn" id="next">Suivant</button>
+</div>
+</article>
+</dialog>
+<script>
+const M=[
+{t:`Avant de commencer`,p:[
+`Si tu es arrivé jusqu'ici, c'est que tu as pris le temps de scanner ce petit code. Alors, avant toute chose, merci. J'ai imaginé cet espace pour te parler autrement, sans précipitation et sans avoir peur de ne pas trouver les bons mots.`,
+`Ce site n'est pas là pour prétendre que notre histoire a toujours été parfaite. Il est simplement là pour garder une trace de ce que nous avons vécu, de ce que tu représentes pour moi et de ce que j'aimerais encore construire avec toi.`,
+`Prends ton temps. Chaque page contient un petit morceau de mon cœur.`]},
+{t:`Le début de notre histoire`,p:[
+`En 2023, nos chemins se sont croisés à l'école. J'étais en seconde et toi en première. À ce moment-là, je ne pouvais pas savoir tout ce que cette rencontre allait représenter pour moi.`,
+`Avec le temps, tu es devenu quelqu'un de particulier dans ma vie. Notre histoire a pris sa place, avec ses débuts, ses découvertes, ses rires et tous ces petits moments qui finissent par compter énormément.`,
+`Quand je repense à notre rencontre, je me dis que certaines personnes arrivent dans notre vie sans qu'on imagine tout de suite l'importance qu'elles auront.`]},
+{t:`Ce que j'aime chez toi`,p:[
+`Tu as cette manière de mettre de la joie partout où tu es. C'est quelque chose que je remarque chez toi et que je n'ai pas envie d'oublier.`,
+`J'aime repenser à nos moments ensemble, à nos petites habitudes, à nos rires et à ces instants qui n'avaient peut-être rien d'extraordinaire pour les autres, mais qui sont devenus de beaux souvenirs pour moi.`,
+`Je ne veux pas faire comme si tu étais parfait. Personne ne l'est. Mais je veux reconnaître les belles choses que tu apportes et la place que tu as prise dans mon histoire.`]},
+{t:`Notre chemin`,p:[
+`Notre histoire n'a pas toujours été simple. Nous avons connu des moments heureux, mais aussi des incompréhensions, de la distance, des silences et des périodes où nos chemins se sont éloignés avant de se retrouver.`,
+`Je sais que nous avons chacun nos façons de ressentir les choses et de les exprimer. Parfois, nous ne nous comprenons pas comme nous le voudrions. Pourtant, ce que nous avons vécu mérite au moins qu'on le regarde avec sincérité.`,
+`Je ne veux pas effacer les difficultés ni faire comme si elles n'avaient pas existé. Je veux simplement croire qu'elles peuvent nous apprendre à mieux communiquer, à mieux nous écouter et à faire davantage attention l'un à l'autre.`]},
+{t:`Ce que j'espère pour nous`,p:[
+`Je ne rêve pas d'une relation parfaite. Je rêve d'une relation dans laquelle chacun fait des efforts, dans laquelle on peut parler sans avoir peur, se rassurer sans devoir le réclamer et se sentir important l'un pour l'autre.`,
+`J'aimerais que nous apprenions à mieux nous comprendre, à ne pas laisser les petits problèmes devenir de grandes distances et à nous choisir aussi dans les gestes simples du quotidien.`,
+`Je veux que nos efforts viennent des deux côtés. Parce qu'aimer, ce n'est pas seulement dire des mots : c'est aussi écouter, considérer, communiquer et prendre soin de ce que l'on construit.`]},
+{t:`Une lettre pour toi`,p:[
+`Ebenezer,`,
+`Je voulais prendre le temps de t'écrire quelque chose que tu pourrais lire tranquillement. Tu as compté et tu comptes encore pour moi. Je garde dans mon cœur de beaux souvenirs de nous, de notre rencontre et de tous ces moments qui ont construit notre histoire.`,
+`Je t'aime, et je ne veux pas que ces mots deviennent une raison d'oublier ce dont nous avons tous les deux besoin. J'ai aussi besoin de sentir que je compte, d'être écoutée, comprise et aimée dans les petites attentions comme dans les grands moments.`,
+`Je ne te demande pas d'être quelqu'un d'autre. J'aimerais simplement que nous puissions grandir ensemble, apprendre à mieux nous aimer et faire chacun notre part.`,
+`Merci pour les sourires, les souvenirs et les moments qui resteront précieux pour moi. Peu importe la suite, je voulais que tu saches que notre histoire a une vraie place dans mon cœur.`]},
+{t:`Le dernier mot`,p:[
+`Je crois encore en nous et je crois que nous pouvons mieux faire. Pas en répétant les mêmes choses, mais en essayant autrement : avec plus d'écoute, plus de douceur, plus de présence et des efforts réciproques.`,
+`Je ne sais pas exactement ce que l'avenir nous réserve. Mais si nous décidons de continuer cette histoire, j'aimerais que ce soit avec l'envie sincère de construire quelque chose de plus beau et de plus sain.`,
+`Je voulais simplement te le dire, à ma manière.`,
+`Avec tout mon cœur.`],sig:1}
+];
+const $=id=>document.getElementById(id),dlg=$('dlg'),list=$('doors');let cur=0;
+const doors=M.map((m,i)=>{const li=document.createElement('li'),b=document.createElement('button');
+b.className='door';b.setAttribute('aria-label','Fenêtre '+(i+1)+' : '+m.t);
+b.innerHTML='<span class="frame"><span class="inside">★</span><span class="leaf">'+(i+1)+'</span></span><span class="t"></span>';
+b.querySelector('.t').textContent=m.t;b.onclick=()=>show(i);li.appendChild(b);list.appendChild(li);return b});
+function show(i){cur=i;const m=M[i];$('n').textContent=(i+1)+' / '+M.length;$('ht').textContent=m.t;
+const box=$('body');box.textContent='';
+m.p.forEach((t,k)=>{const p=document.createElement('p');p.className=(m.sig&&k===m.p.length-1)?'sig':'b';p.textContent=t;box.appendChild(p)});
+$('prev').hidden=i===0;$('next').hidden=i===M.length-1;doors[i].classList.add('opened');
+if(!dlg.open)dlg.showModal();dlg.querySelector('.letter').scrollTop=0}
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);$('close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const c=$('snow'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,col='#fff',fl=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;col=getComputedStyle(document.documentElement).getPropertyValue('--flake').trim()||'#fff';
+fl=Array.from({length:Math.min(90,Math.floor(W/11))},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.35+Math.random()*.9,d:Math.random()*6}))}
+function draw(t){x.clearRect(0,0,W,H);x.fillStyle=col;x.globalAlpha=.85;
+for(const f of fl){x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill();if(still)continue;f.y+=f.v;f.x+=Math.sin(t/900+f.d)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}}
+if(!still)requestAnimationFrame(draw)}
+size();addEventListener('resize',()=>{size();if(still)draw(0)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{size();if(still)draw(0)});
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
